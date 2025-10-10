@@ -1,0 +1,67 @@
+/* Basic navbar styling */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 95%; 
+  padding: 1rem 2rem;
+  background: transparent;
+  backdrop-filter: blur(10px);
+  border-radius: 1rem;
+  z-index: 1000;
+
+  /* Smooth transition */
+  transition: width 1.2s ease, 
+              padding 1.2s ease, 
+              border-radius 1.2s ease,
+              top 1.2s ease;
+}
+
+/* Scroll effect border */
+.navbar-scrolled {
+  border-bottom: 1px solid #e5e7eb; /* subtle gray border */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  background: rgba(255, 255, 255, 0.6); /* semi-transparent white */
+  backdrop-filter: blur(10px);          /* adds blur to what's behind */
+  -webkit-backdrop-filter: blur(10px);  /* Safari support */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3); /* subtle border */
+  width: 70%;   /* shrink horizontally */
+  padding: 0.5rem 1rem;
+  border-radius: 2rem; /* makes it more pill-like */
+  top: 10px; /* makes it float down a bit */
+}
+
+/* Greek-style A */
+.greekA {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-right: 2px;
+  color: #000;
+}
+
+/* Nav links */
+.nav-link {
+  font-weight: 500;
+  color: #1f2937;
+  margin: 0 12px;
+}
+
+.nav-link:hover {
+  color: #2563eb; /* blue hover */
+}
+
+/* Buttons */
+.btn-link {
+  color: #374151;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background-color: #2563eb;
+  border: none;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 8px;
+}

@@ -1,0 +1,96 @@
+.box-container {
+  display: flex;
+  justify-content: center; /* keep centered below text */
+  align-items: center;
+  gap: 40px; /* spacing between boxes */
+  width: 100%;
+}
+
+.hero-box {
+  position: relative; /* needed for ::after water overlay */
+  overflow: hidden; /* hide water overflow */
+
+  flex: 1; /* equal width by default */
+  max-width: 250px;
+  min-width: 150px;
+  height: 160px; /* slightly taller for better look */
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  background: rgba(255, 255, 255);
+  backdrop-filter: blur(10px) saturate(180%);
+
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  color: #0f172a;
+  text-align: center;
+  cursor: pointer;
+  transition: flex 1s ease, transform 0.1s ease, box-shadow 0.3s ease;
+  gap: 10px; /* spacing between icon and text */
+  z-index: 1;
+}
+
+.hero-box::after {
+  content: "";
+  position: absolute;
+  bottom: -100%;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background: url("data:image/svg+xml;utf8,\
+    <svg xmlns='http://www.w3.org/2000/svg' width='160' height='60' viewBox='0 0 160 60'>\
+      <path fill='rgba(255,255,255, 0.5)' d='M0 30 Q40 0 80 30 T160 30 V60 H0 Z'/>\
+    </svg>")
+      repeat-x,
+    linear-gradient(to top, #58b5e7, #e6eaec);
+  background-size: 160px 60px, 100% 100%;
+  background-position: 0 100%, 0 0;
+  z-index: 0;
+  animation: waveMove 2s linear infinite;
+  transition: bottom 0.4s ease-in-out;
+  border-radius: inherit;
+}
+
+@keyframes waveMove {
+  0% {
+    background-position: 0 100%, 0 0;
+  }
+  100% {
+    background-position: 160px 100%, 0 0;
+  }
+}
+
+.hero-box:hover::after {
+  bottom: 0;
+}
+
+/* Keep text & content above water */
+.hero-box > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Default equal size */
+.box-container .hero-box {
+  flex: 1;
+}
+
+/* Shrink others when container hovered */
+.box-container:hover .hero-box {
+  flex: 0.25;
+}
+
+/* Expand hovered one */
+.box-container .hero-box:hover {
+  flex: 0.75;
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}

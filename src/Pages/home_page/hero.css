@@ -1,0 +1,38 @@
+body {
+  margin-top: 115px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 18px;
+  border-radius: 9999px;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+
+  /* Blending effect */
+  background: rgba(245, 245, 255);
+  backdrop-filter: blur(10px) saturate(180%);
+
+  /* Border & shadow for soft separation */
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+
+  color: #0f172a; /* dark navy for text */
+  transition: all 0.3s ease;
+}
+
+.tag:hover {
+  background: rgba(245, 245, 255);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.hero-content {
+  max-width: 850px; /* adjust width as you like */
+  margin: 0 auto; /* centers the box horizontally */
+  padding: 0 20px; /* breathing space inside */
+  box-sizing: border-box;
+}
